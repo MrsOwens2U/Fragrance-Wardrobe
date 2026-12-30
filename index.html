@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#39271f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Scent Edit">
+<meta name="description" content="Your personal fragrance wardrobe and layering journal.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>The Scent Edit</title>
+<style>
+:root{--espresso:#39271f;--brown:#51372b;--cream:#f5f0e7;--paper:#fffdf8;--gold:#a78651;--line:#e8dfd0;--muted:#897b70;--ink:#38251e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif;padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{background:var(--espresso);color:#fff8ed;padding:calc(19px + env(safe-area-inset-top)) 20px 17px;position:sticky;top:0;z-index:5}
+.brandline{font:9px Arial;letter-spacing:.25em;color:#c5a878}.brand{font-size:31px;letter-spacing:-1.3px;margin-top:5px}.brand span{color:#c5a878}
+main{max-width:760px;margin:auto;padding:18px 15px 25px}.eyebrow{font:9px Arial;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:27px;font-weight:400;margin:5px 0 15px}h3{font-size:20px;font-weight:400;margin:0 0 10px}
+.muted{color:var(--muted)}.tiny{font:11px/1.6 Arial,sans-serif}.panel,.metric{background:var(--paper);border:1px solid var(--line);border-radius:14px}.panel{padding:14px;margin-bottom:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.metric{padding:12px 10px}.metric strong{display:block;font-size:25px;font-weight:400}.metric span{font:9px Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fffdf8;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #39271f0d}
+nav button{border:0;background:none;color:#8b7c70;font:9px Arial;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 4px;min-width:58px}
+nav button b{font-size:19px;font-weight:400}nav button.active{color:var(--brown)}nav button.active b{color:var(--gold)}
+.view{display:none}.view.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.stack{display:grid;gap:9px}
+.field{width:100%;min-width:0;border:1px solid #e2d7c7;background:#fffefa;border-radius:8px;padding:11px;color:var(--ink);font:13px Arial,sans-serif}
+.btn{background:var(--brown);color:#fffaf0;border:0;border-radius:9px;padding:11px 14px;font:11px Arial;letter-spacing:.07em}.btn.secondary{background:transparent;color:#624b3b;border:1px solid #d8c9b4}.btn.danger{background:#f4e8e3;color:#8a4535}.btn.full{width:100%}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 15px}.chip{border:1px solid #d8c9b4;border-radius:30px;padding:7px 11px;background:transparent;color:#765f4c;font:10px Arial;white-space:nowrap}.chip.active{background:var(--espresso);color:#fff5e8;border-color:var(--espresso)}
+.item{padding:12px 0;border-bottom:1px solid #eee7dc}.item:last-child{border:0}.pill{display:inline-block;font:9px Arial;letter-spacing:.04em;border-radius:20px;padding:5px 8px;background:#eee7dc;color:#715c48;margin-top:6px}
+.hero{background:var(--espresso);color:#f7f0e5;border-radius:14px;padding:22px 18px;margin-bottom:12px}.hero .eyebrow{color:#d2b987}.hero h3{font-size:29px;line-height:1.2;margin:15px 0 8px}
+.bar{height:5px;background:#eee7dc;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+footer{text-align:center;border-top:1px solid var(--line);padding:15px;color:var(--muted);font:8px Arial;letter-spacing:.16em}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);width:min(92vw,480px);padding:20px;max-height:85vh;overflow:auto}dialog::backdrop{background:#21150fc2}
+#splash{position:fixed;inset:0;z-index:20;background:var(--espresso);color:#fff5e8;display:grid;place-items:center;text-align:center;transition:opacity .35s}#splash.hide{opacity:0;pointer-events:none}.splash-title{font-size:36px}.splash-sub{font:9px Arial;letter-spacing:.25em;color:#c5a878;margin-top:10px}
+.empty{text-align:center;padding:25px 12px;color:var(--muted);font:12px/1.6 Arial}
+@media(min-width:650px){main{padding-top:25px}.metrics{gap:12px}.metric{padding:16px}.brand{font-size:35px}}
+</style>
+</head>
+<body>
+<div id="splash"><div><div style="color:#c5a878;font-size:25px">✧</div><div class="splash-title">The Scent Edit<span style="color:#c5a878">.</span></div><div class="splash-sub">YOUR PERSONAL FRAGRANCE ARCHIVE</div></div></div>
+<header><div class="brandline">YOUR PERSONAL FRAGRANCE ARCHIVE</div><div class="brand">The Scent Edit<span>.</span></div><div style="font:9px Arial;letter-spacing:.16em;color:#c1ad91;margin-top:9px">A WARDROBE OF SCENTS · EST. 2026</div></header>
+<main>
+<section class="view active" id="wardrobe">
+<div class="eyebrow">THE COLLECTION</div><div class="row"><h2>My Wardrobe</h2><span class="tiny muted" id="verified-total">1 verified item</span></div>
+<div class="metrics"><div class="metric"><strong id="perfume-count">1</strong><span>Perfumes</span></div><div class="metric"><strong id="body-count">0</strong><span>Body care</span></div><div class="metric"><strong id="all-count">1</strong><span>Total pieces</span></div></div>
+<div class="row" style="margin-bottom:10px"><input id="search" class="field" placeholder="Search collection..." aria-label="Search collection"><select id="filter" class="field" style="max-width:125px"><option>All types</option><option>Perfume</option><option>Body Oil</option><option>Lotion</option><option>Mist</option><option>Hair Perfume</option><option>Sample</option></select></div>
+<div class="row" style="margin:12px 0"><span class="eyebrow">YOUR PIECES</span><button class="btn" id="add-item">+ ADD ITEM</button></div><div class="panel" id="inventory"></div>
+<p class="tiny muted">Only products marked verified are treated as owned and used in recommendations.</p>
+</section>
+<section class="view" id="layer">
+<div class="eyebrow">THE ART OF COMBINATION</div><h2>Layer Me.</h2><p class="tiny muted">Build a combination using products in your verified wardrobe.</p>
+<div class="panel stack">
+<label class="eyebrow">01 · MAIN PERFUME</label><select id="layer-perfume" class="field"></select>
+<label class="eyebrow">02 · BODY OIL</label><select id="layer-oil" class="field"></select>
+<label class="eyebrow">03 · LOTION</label><select id="layer-lotion" class="field"></select>
+<label class="eyebrow">04 · FINISHING MIST</label><select id="layer-mist" class="field"></select>
+<label class="eyebrow">05 · SECOND PERFUME</label><select id="layer-second" class="field"></select>
+<button class="btn full" id="build-layer">CREATE MY COMBINATION</button></div>
+<div class="panel" id="layer-result" hidden></div>
+<div class="panel"><div class="eyebrow">SAVED COMBINATIONS</div><div id="saved-layers"></div></div>
+<p class="tiny muted">Suggested order: lotion, body oil if suitable, perfume, then mist. Follow product directions and patch-test new body products.</p>
+</section>
+<section class="view" id="daily">
+<div class="eyebrow">A LITTLE DAILY RITUAL</div><h2>Scent of the Day.</h2><div class="hero"><div class="eyebrow">TODAY'S SELECTION</div><div class="tiny" id="today-date" style="color:#c8b9a3;margin-top:8px"></div><h3 id="daily-name">Your next signature.</h3><p class="tiny" id="daily-desc" style="color:#e4d7c6">Your verified collection will inspire today's selection.</p><div style="height:1px;background:#765e4b;margin:17px 0"></div><div class="eyebrow">THE EDITOR'S NOTE</div><p class="tiny" id="daily-note"></p></div>
+<div class="row"><button class="btn secondary" id="new-daily">↻ ANOTHER SELECTION</button><button class="btn secondary" id="worn-today">MARK AS WORN</button></div>
+<div class="panel" style="margin-top:12px"><div class="eyebrow">RECENTLY WORN</div><div id="wear-history"></div></div>
+</section>
+<section class="view" id="wishlist">
+<div class="eyebrow">THE FUTURE OF YOUR COLLECTION</div><h2>The Wishlist.</h2><p class="tiny muted">Your fragrance wish list. Items here are not counted as owned.</p><div class="panel" id="wishlist-items"></div>
+<form id="wish-form" class="panel stack"><div class="eyebrow">ADD A FUTURE FAVORITE</div><input class="field" id="wish-name" placeholder="Fragrance or body product" required><input class="field" id="wish-brand" placeholder="Brand (optional)"><input class="field" id="wish-price" type="number" min="0" step=".01" placeholder="Target price (optional)"><button class="btn">ADD TO WISHLIST</button></form>
+</section>
+<section class="view" id="insights">
+<div class="eyebrow">KNOW YOUR COLLECTION</div><h2>Collection Insights.</h2><div class="metrics"><div class="metric"><strong id="ins-owned">1</strong><span>Owned pieces</span></div><div class="metric"><strong id="ins-wish">0</strong><span>Wishlist pieces</span></div><div class="metric"><strong id="ins-worn">0</strong><span>Wear entries</span></div></div>
+<div class="panel"><div class="eyebrow" style="margin-bottom:13px">WARDROBE BREAKDOWN</div><div id="breakdown"></div></div><div class="panel"><div class="eyebrow">COLLECTION PROFILE</div><h3 id="profile" style="margin-top:9px">Your fragrance story is just beginning.</h3><p class="tiny muted">Insights are calculated from your verified inventory and wear history.</p></div>
+<div class="panel"><div class="eyebrow">YOUR DATA</div><p class="tiny muted">Your data is stored on this device/browser. Export backups regularly. Cloud sync is not configured in this version.</p><div class="row"><button class="btn secondary" id="export">EXPORT BACKUP</button><button class="btn secondary" id="import">IMPORT BACKUP</button></div><input type="file" id="import-file" accept="application/json" hidden><p class="tiny muted" id="backup-message"></p><button class="btn danger full" id="reset" style="margin-top:8px">RESET ALL APP DATA</button></div>
+</section>
+<footer>THE SCENT EDIT · CURATED BY YOU · WORN YOUR WAY</footer>
+</main>
+<nav aria-label="Main navigation">
+<button class="active" data-view="wardrobe"><b>▤</b>Wardrobe</button><button data-view="layer"><b>✧</b>Layer Me</button><button data-view="daily"><b>◉</b>Daily Scent</button><button data-view="wishlist"><b>♡</b>Wishlist</button><button data-view="insights"><b>◫</b>Insights</button>
+</nav>
+<dialog id="item-dialog"><form id="item-form" class="stack"><div class="row"><h3 id="form-title">Add to Wardrobe</h3><button type="button" class="btn secondary" id="close-dialog">CLOSE</button></div><input id="edit-id" type="hidden"><label class="eyebrow">PRODUCT NAME</label><input id="item-name" class="field" required placeholder="e.g. Musk Therapy"><label class="eyebrow">BRAND</label><input id="item-brand" class="field" placeholder="Brand"><label class="eyebrow">CATEGORY</label><select id="item-type" class="field"><option>Perfume</option><option>Body Oil</option><option>Lotion</option><option>Mist</option><option>Hair Perfume</option><option>Sample</option></select><label class="eyebrow">OWNERSHIP</label><select id="item-status" class="field"><option value="verified">Owned / verified</option><option value="unconfirmed">Unconfirmed</option><option value="empty">Empty bottle</option><option value="sample">Sample owned</option></select><label class="eyebrow">NOTES / SIZE / PERSONAL NOTES</label><textarea id="item-notes" class="field" rows="3" placeholder="Scent notes, bottle size, impressions..."></textarea><button class="btn full">SAVE PRODUCT</button></form></dialog>
+<script>
+const KEY='scent-edit-pwa-v1';
+const starter={items:[{id:'musk-therapy',name:'Musk Therapy',brand:'Initio',type:'Perfume',status:'verified',notes:'Previously confirmed as owned.'}],wishlist:['Vanilla Powder Extrait','Bond No. 9 Tribeca','Bond No. 9 Greenwich Village','Delina La Rosée','Queening','Lift Me Up','Can’t Get Enough','Impadia','Lust in Paradise Extrait','Soie Malaquais','Heures d’Absence','Bal d’Afrique Absolu','Mojave Ghost Absolu','Another 13','Atomic Rose','Baciami'],layers:[],wear:[]};
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(starter)}catch(e){db=structuredClone(starter)}
+if(!db.items||!db.wishlist){db=structuredClone(starter)}
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Storage is unavailable or full. Export a backup and free browser storage.')}};
+const owned=()=>db.items.filter(x=>['verified','sample'].includes(x.status));
+function nav(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='insights')insights();if(v==='layer')layerOptions();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.view));
+function inventory(){let q=$('search').value.toLowerCase(),f=$('filter').value;let list=db.items.filter(x=>(f==='All types'||x.type===f)&&[x.name,x.brand,x.notes].join(' ').toLowerCase().includes(q));$('inventory').innerHTML=list.length?list.map(x=>`<div class="item"><div class="row"><div style="min-width:0"><div>${esc(x.name)}</div><div class="tiny muted">${esc(x.brand)}${x.brand?' · ':''}${esc(x.type)}</div><span class="pill">${x.status==='verified'?'✓ VERIFIED OWNED':x.status==='sample'?'SAMPLE OWNED':x.status==='empty'?'EMPTY BOTTLE':'UNCONFIRMED'}</span>${x.notes?`<div class="tiny muted" style="margin-top:5px">${esc(x.notes)}</div>`:''}</div><div style="display:grid;gap:5px"><button class="btn secondary" data-edit="${esc(x.id)}">EDIT</button><button class="btn danger" data-delete="${esc(x.id)}">REMOVE</button></div></div></div>`).join(''):'<div class="empty">No matching products. Add something lovely.</div>';
+let o=owned();$('perfume-count').textContent=o.filter(x=>x.type==='Perfume').length;$('body-count').textContent=o.filter(x=>x.type!=='Perfume').length;$('all-count').textContent=o.length;$('verified-total').textContent=o.length+' owned pieces';
+}
+$('search').oninput=inventory;$('filter').onchange=inventory;$('add-item').onclick=()=>{ $('item-form').reset();$('edit-id').value='';$('form-title').textContent='Add to Wardrobe';$('item-dialog').showModal()};$('close-dialog').onclick=()=>$('item-dialog').close();
+$('inventory').onclick=e=>{let d=e.target.dataset;if(d.delete){if(confirm('Remove this product from your wardrobe?')){db.items=db.items.filter(x=>x.id!==d.delete);save();render()}}if(d.edit){let x=db.items.find(i=>i.id===d.edit);$('edit-id').value=x.id;$('item-name').value=x.name;$('item-brand').value=x.brand;$('item-type').value=x.type;$('item-status').value=x.status;$('item-notes').value=x.notes;$('form-title').textContent='Edit Product';$('item-dialog').showModal()}};
+$('item-form').onsubmit=e=>{e.preventDefault();let id=$('edit-id').value||'p-'+crypto.randomUUID();let x={id,name:$('item-name').value.trim(),brand:$('item-brand').value.trim(),type:$('item-type').value,status:$('item-status').value,notes:$('item-notes').value.trim()};let i=db.items.findIndex(y=>y.id===id);if(i<0)db.items.push(x);else db.items[i]=x;save();$('item-dialog').close();render()};
+function layerOptions(){let types=['Perfume','Body Oil','Lotion','Mist','Perfume'],ids=['layer-perfume','layer-oil','layer-lotion','layer-mist','layer-second'];ids.forEach((id,i)=>{let sel=$(id),prev=sel.value,items=owned().filter(x=>x.type===types[i]);sel.innerHTML=`<option value="">${i===0?'Choose a perfume':'None'}</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if(items.some(x=>x.id===prev))sel.value=prev})}
+$('build-layer').onclick=()=>{let ids=['layer-perfume','layer-oil','layer-lotion','layer-mist','layer-second'].map(id=>$(id).value).filter(Boolean),items=ids.map(id=>db.items.find(x=>x.id===id));if(!items.length){alert('Add a verified fragrance to your wardrobe first.');return}let title=items.map(x=>x.name).join(' + ');$('layer-result').hidden=false;$('layer-result').innerHTML=`<div class="eyebrow">YOUR CUSTOM BLEND</div><h3 style="margin-top:8px">${esc(items[0].name)}</h3><p class="tiny">${items.map(x=>esc(x.name)+' · '+esc(x.type)).join('<br>')}</p><p class="tiny muted">Suggested order: lotion, body oil if suitable, main perfume, second perfume if desired, then mist. Adjust for product strength and directions.</p><button class="btn" id="save-layer">SAVE COMBINATION</button>`;$('save-layer').onclick=()=>{db.layers.unshift({id:crypto.randomUUID(),title,ids,date:new Date().toISOString()});save();savedLayers();$('save-layer').textContent='SAVED ✓'}};
+function savedLayers(){$('saved-layers').innerHTML=db.layers.length?db.layers.map(x=>`<div class="item row"><div><div>${esc(x.title)}</div><div class="tiny muted">${new Date(x.date).toLocaleDateString()}</div></div><button class="btn danger" data-layer-delete="${x.id}">REMOVE</button></div>`).join(''):'<div class="empty">Your saved combinations will appear here.</div>'}
+$('saved-layers').onclick=e=>{let id=e.target.dataset.layerDelete;if(id){db.layers=db.layers.filter(x=>x.id!==id);save();savedLayers()}};
+function daily(){let p=owned().filter(x=>x.type==='Perfume');$('today-date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});if(!p.length){$('daily-name').textContent='Your next signature.';$('daily-desc').textContent='Add a verified perfume to receive a recommendation.';$('daily-note').textContent='Recommendations use only products marked owned.';return}let last=db.wear[0]?.itemId;let choices=p.filter(x=>x.id!==last);let x=(choices.length?choices:p)[Math.floor(Math.random()*(choices.length||p.length))];db.currentDaily=x.id;$('daily-name').textContent=x.name;$('daily-desc').textContent=(x.brand?x.brand+' · ':'')+'Selected from your verified perfume wardrobe.';$('daily-note').textContent='Let this be the focal point of today’s scent story. Explore Layer Me to add body care from your own collection.'}
+$('new-daily').onclick=daily;$('worn-today').onclick=()=>{let x=db.items.find(i=>i.id===db.currentDaily);if(!x){alert('Choose a daily fragrance first.');return}db.wear.unshift({itemId:x.id,name:x.name,date:new Date().toISOString()});save();wearHistory();alert(x.name+' added to your wear history.')};
+function wearHistory(){$('wear-history').innerHTML=db.wear.length?db.wear.slice(0,8).map(x=>`<div class="item row"><span>${esc(x.name)}</span><span class="tiny muted">${new Date(x.date).toLocaleDateString()}</span></div>`).join(''):'<div class="empty">Your scent journal starts when you mark a fragrance as worn.</div>'}
+function wishlist(){ $('wishlist-items').innerHTML=db.wishlist.length?db.wishlist.map((x,i)=>`<div class="item row"><div style="min-width:0">${esc(x.name)}<div class="tiny muted">${esc(x.brand||'')} ${x.price?'· $'+Number(x.price).toFixed(2):''}</div><span class="pill">WISHLIST · NOT OWNED</span></div><div style="display:grid;gap:5px"><button class="btn secondary" data-buy="${i}">PURCHASED</button><button class="btn danger" data-wish-remove="${i}">REMOVE</button></div></div>`).join(''):'<div class="empty">Your wishlist is waiting for its next obsession.</div>'}
+$('wish-form').onsubmit=e=>{e.preventDefault();let n=$('wish-name').value.trim();if(n&&!db.wishlist.some(x=>x.name.toLowerCase()===n.toLowerCase()))db.wishlist.push({name:n,brand:$('wish-brand').value,price:$('wish-price').value});e.target.reset();save();wishlist();insights()};
+$('wishlist-items').onclick=e=>{let i=e.target.dataset.wishRemove,b=e.target.dataset.buy;if(i!==undefined){db.wishlist.splice(+i,1);save();wishlist();insights()}if(b!==undefined){let x=db.wishlist.splice(+b,1)[0];db.items.push({id:'p-'+crypto.randomUUID(),name:x.name,brand:x.brand||'',type:'Perfume',status:'verified',notes:'Added from wishlist; confirm product details.'});save();render();wishlist();insights();alert('Moved to wardrobe. Please verify its details.')}}
+function insights(){let o=owned(),types=['Perfume','Body Oil','Lotion','Mist','Hair Perfume','Sample'];$('ins-owned').textContent=o.length;$('ins-wish').textContent=db.wishlist.length;$('ins-worn').textContent=db.wear.length;$('breakdown').innerHTML=types.map(t=>{let n=o.filter(x=>x.type===t).length;return `<div style="margin-bottom:12px"><div class="row tiny"><span>${t}</span><span>${n}</span></div><div class="bar"><i style="width:${o.length?100*n/o.length:0}%"></i></div></div>`}).join('');$('profile').textContent=o.length?`${o.filter(x=>x.type==='Perfume').length} perfumes and ${o.filter(x=>x.type!=='Perfume').length} body-care pieces form your current wardrobe.`:'Your fragrance story is just beginning.'}
+function render(){inventory();layerOptions();savedLayers();daily();wishlist();wearHistory();insights()}
+$('export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='the-scent-edit-backup.json';a.click();URL.revokeObjectURL(url);$('backup-message').textContent='Backup exported.'};
+$('import').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.items)||!Array.isArray(x.wishlist))throw Error();db={...starter,...x};save();render();$('backup-message').textContent='Backup imported successfully.'}catch(err){$('backup-message').textContent='That file is not a valid Scent Edit backup.'}};
+$('reset').onclick=()=>{if(confirm('Permanently reset this browser’s Scent Edit data? Export a backup first if needed.')){db=structuredClone(starter);save();render()}};
+render();setTimeout(()=>$('splash').classList.add('hide'),650);setTimeout(()=>$('splash').remove(),1100);
+if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+</script>
+</body></html>
